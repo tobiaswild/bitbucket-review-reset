@@ -2,7 +2,7 @@ packages:
   - "packages/*"
   - "apps/*"
 catalog:
-  "@types/react": ^19.2.14
+  "@types/react": ^19.3.3
   react: ^19.3.1
   react-dom: ^19.3.1
   typescript: ^7.0.2
