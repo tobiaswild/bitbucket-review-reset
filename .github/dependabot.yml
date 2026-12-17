@@ -20,6 +20,14 @@ updates:
       docusaurus:
         patterns:
           - "@docusaurus/*"
+      # Everything else: one PR per week for all minor and patch updates.
+      # Major updates still get their own PR.
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
   - package-ecosystem: github-actions
     directory: /
     schedule:
