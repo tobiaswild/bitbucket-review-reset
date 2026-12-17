@@ -28,8 +28,8 @@
   "type": "module",
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
-    "knip": "^6.53.0",
-    "lefthook": "^2.3.2",
+    "knip": "^6.56.0",
+    "lefthook": "^2.3.3",
     "react-doctor": "0.9.23"
   }
 }
