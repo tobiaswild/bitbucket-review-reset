@@ -36,7 +36,13 @@ pnpm compile   # TypeScript
 pnpm test      # Vitest
 pnpm knip      # unused files, exports and dependencies
 pnpm build
+pnpm --filter bitbucket-review-reset-extension build:firefox
+pnpm --filter bitbucket-review-reset-extension lint:firefox   # addons-linter
 ```
+
+If you change a workflow in `.github/workflows/`, CI also runs
+[actionlint](https://github.com/rhysd/actionlint) and
+[zizmor](https://docs.zizmor.sh) on it.
 
 - Keep pull requests focused on one change.
 - Add or update tests for behavior changes.
