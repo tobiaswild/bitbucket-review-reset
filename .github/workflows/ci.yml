@@ -30,3 +30,6 @@ jobs:
       - run: pnpm build
       - run: pnpm build:firefox
         working-directory: apps/extension
+      # Mozilla's addons-linter, the same checks AMO runs on submission.
+      - run: pnpm lint:firefox
+        working-directory: apps/extension

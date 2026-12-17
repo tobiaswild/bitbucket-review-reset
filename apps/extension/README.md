@@ -14,6 +14,7 @@ pnpm test           # unit tests (Vitest)
 pnpm compile        # type check
 pnpm build          # production build in .output/chrome-mv3 (load via chrome://extensions → Load unpacked)
 pnpm build:firefox  # production build in .output/firefox-mv2
+pnpm lint:firefox   # addons-linter (as run by AMO) on the Firefox build
 pnpm zip            # store-ready zip, as built by the release workflow
 ```
 

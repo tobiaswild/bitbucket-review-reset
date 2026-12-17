@@ -10,6 +10,7 @@
     "build:firefox": "wxt build -b firefox",
     "zip": "wxt zip",
     "zip:firefox": "wxt zip -b firefox",
+    "lint:firefox": "web-ext lint --source-dir .output/firefox-mv2",
     "compile": "tsc --noEmit",
     "postinstall": "wxt prepare",
     "test": "vitest run"
