@@ -87,9 +87,9 @@ jobs:
           node -e '
             const fs = require("node:fs");
             const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
-            pkg.packageManager = `pnpm@${process.env.VERSION}`;
+            pkg.packageManager = "pnpm@" + process.env.VERSION;
             pkg.devEngines.packageManager.version = process.env.VERSION;
-            fs.writeFileSync("package.json", `${JSON.stringify(pkg, null, 2)}\n`);
+            fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
           '
           # pnpm switches to the new version from devEngines and rewrites the
           # packageManagerDependencies part of the lockfile.
