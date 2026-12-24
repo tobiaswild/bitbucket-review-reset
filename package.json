@@ -18,6 +18,7 @@
   "keywords": [],
   "author": "Tobias Wild",
   "license": "MIT",
+  "packageManager": "pnpm@12.15.0",
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
