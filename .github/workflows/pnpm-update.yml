@@ -9,7 +9,8 @@ name: pnpm update
 #
 # Pull requests opened with the default GITHUB_TOKEN do not start other
 # workflows. To have CI run on them, store a fine-grained token (contents and
-# pull requests: read and write) as the PNPM_UPDATE_TOKEN secret.
+# pull requests: read and write) as the DEPENDENCY_UPDATE_TOKEN secret, which the
+# audit fix workflow uses too.
 # "Allow GitHub Actions to create and approve pull requests" must be enabled
 # in Settings > Actions > General when using the default token.
 
@@ -100,7 +101,7 @@ jobs:
       - name: Open or update pull request
         if: steps.version.outputs.update == 'true'
         env:
-          GH_TOKEN: ${{ secrets.PNPM_UPDATE_TOKEN || github.token }}
+          GH_TOKEN: ${{ secrets.DEPENDENCY_UPDATE_TOKEN || github.token }}
           REPO: ${{ github.repository }}
           CURRENT: ${{ steps.version.outputs.current }}
           VERSION: ${{ steps.version.outputs.latest }}
