@@ -1,0 +1,114 @@
+name: Audit fix
+
+# Fixes what `pnpm audit` reports and opens or updates one pull request on the
+# audit-fix branch. Dependabot security updates already open pull requests for
+# alerts that a normal update can fix. This workflow covers the rest: vulnerable
+# transitive dependencies whose parent package does not allow a patched version
+# yet, which so far needed a manual entry in `overrides`.
+#
+# It first tries `pnpm audit --fix update`, which only re-resolves the lockfile.
+# What that cannot fix gets an override in pnpm-workspace.yaml through
+# `pnpm audit --fix override`. Patched versions younger than minimumReleaseAge
+# (3 days) are not used; a later run picks them up.
+#
+# Pull requests opened with the default GITHUB_TOKEN do not start other
+# workflows. To have CI run on them, store a fine-grained token (contents and
+# pull requests: read and write) as the AUDIT_FIX_TOKEN secret.
+# "Allow GitHub Actions to create and approve pull requests" must be enabled
+# in Settings > Actions > General when using the default token.
+
+on:
+  schedule:
+    - cron: "45 5 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: audit-fix
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      BRANCH: audit-fix
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Fix vulnerabilities
+        id: fix
+        run: |
+          pnpm audit > "$RUNNER_TEMP/before.txt" || true
+
+          # Exits non-zero while vulnerabilities remain, which is expected
+          # here: the override step below handles those.
+          pnpm audit --fix update --no-add-release-age-exclusions || true
+          pnpm audit --fix override --no-add-release-age-exclusions
+          pnpm install --ignore-scripts
+
+          if git diff --quiet -- package.json pnpm-lock.yaml pnpm-workspace.yaml; then
+            echo "Nothing to fix."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff --stat
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          pnpm audit > "$RUNNER_TEMP/after.txt" || true
+
+      - name: Open or update pull request
+        if: steps.fix.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.AUDIT_FIX_TOKEN || github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          title="Fix vulnerable dependencies reported by pnpm audit"
+          overrides="$(git diff -U0 -- pnpm-workspace.yaml | grep '^+ ' | sed 's/^+ */- `/; s/$/`/' || true)"
+          body="Fixes what \`pnpm audit\` reports, using \`pnpm audit --fix update\` and, where that is not enough, \`pnpm audit --fix override\`.
+
+          Added overrides:
+          ${overrides:-none}
+
+          Check that CI passes: an override can force a new major version on a package that asked for an older one.
+
+          <details><summary>pnpm audit before</summary>
+
+          \`\`\`
+          $(tail -n 2 "$RUNNER_TEMP/before.txt")
+          \`\`\`
+          </details>
+
+          <details><summary>pnpm audit after</summary>
+
+          \`\`\`
+          $(tail -n 2 "$RUNNER_TEMP/after.txt")
+          \`\`\`
+          </details>
+
+          Opened by the \`Audit fix\` workflow."
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add package.json pnpm-lock.yaml pnpm-workspace.yaml
+          git commit -m "$title"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" "HEAD:refs/heads/$BRANCH"
+
+          pr="$(gh pr list --repo "$REPO" --head "$BRANCH" --state open --json number --jq '.[0].number')"
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --repo "$REPO" --title "$title" --body "$body"
+          else
+            gh pr create --repo "$REPO" --head "$BRANCH" --title "$title" --body "$body"
+          fi
