@@ -58,7 +58,8 @@ jobs:
           # here: the override step below handles those.
           pnpm audit --fix update --no-add-release-age-exclusions || true
           pnpm audit --fix override --no-add-release-age-exclusions
-          pnpm install --ignore-scripts
+          # pnpm defaults to a frozen lockfile in CI, which rejects new overrides.
+          pnpm install --no-frozen-lockfile --ignore-scripts
 
           if git diff --quiet -- package.json pnpm-lock.yaml pnpm-workspace.yaml; then
             echo "Nothing to fix."
