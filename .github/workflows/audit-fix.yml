@@ -75,11 +75,14 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           title="Fix vulnerable dependencies reported by pnpm audit"
-          overrides="$(git diff -U0 -- pnpm-workspace.yaml | grep '^+ ' | sed 's/^+ */- `/; s/$/`/' || true)"
+          overrides="$(git diff -U0 -- pnpm-workspace.yaml | grep '^+ ' | sed 's/^+ *//' || true)"
           body="Fixes what \`pnpm audit\` reports, using \`pnpm audit --fix update\` and, where that is not enough, \`pnpm audit --fix override\`.
 
           Added overrides:
+
+          \`\`\`
           ${overrides:-none}
+          \`\`\`
 
           Check that CI passes: an override can force a new major version on a package that asked for an older one.
 
