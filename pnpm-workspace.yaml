@@ -22,3 +22,10 @@ overrides:
   parse5: ">=8.1.1"
   "semver@6": "^6.3.2"
   "minimatch@10": ">=11.0.8"
+  # Exact version, so that it always matches the patch below.
+  "domutils@<4.1.0": "4.1.2"
+# domutils 4 no longer re-exports isTag and similar helpers from domhandler,
+# which cheerio and css-select 5 still use. The patch adds them back. Remove it
+# and the override once their releases work with domutils 4.
+patchedDependencies:
+  domutils@4.1.2: patches/domutils@4.1.2.patch
