@@ -14,6 +14,9 @@ export default defineContentScript({
     // Bitbucket writes localStorage from this same page, which fires no `storage` event,
     // so the count is polled while the tab is visible and sent only when it changes.
     function check() {
+      // After an extension reload this script lives on, but any browser.* call throws.
+      // Checking isInvalid also aborts ctx, which removes these listeners.
+      if (ctx.isInvalid) return;
       const pr = parsePrFromUrl(location.href);
       const count =
         enabled && pr
