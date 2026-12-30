@@ -1,7 +1,7 @@
 import {
   fetchRepoFullName,
   isUuidSegment,
-  parsePrFromUrl,
+  parseRepoFromUrl,
   withSlugs,
 } from '@/utils/reviewState';
 import { autoRedirectUuid } from '@/utils/settings';
@@ -10,11 +10,13 @@ export default defineContentScript({
   matches: ['https://bitbucket.org/*'],
   runAt: 'document_start',
   async main() {
-    const pr = parsePrFromUrl(location.href);
-    if (!pr || !(isUuidSegment(pr.workspace) || isUuidSegment(pr.repo))) return;
+    // Any repository page, not only pull requests: commit, source and branch links use UUIDs too.
+    const repo = parseRepoFromUrl(location.href);
+    if (!repo || !(isUuidSegment(repo.workspace) || isUuidSegment(repo.repo)))
+      return;
     if (!(await autoRedirectUuid.getValue())) return;
 
-    const fullName = await fetchRepoFullName(pr.workspace, pr.repo);
+    const fullName = await fetchRepoFullName(repo.workspace, repo.repo);
     if (fullName) location.replace(withSlugs(location.href, fullName));
   },
 });

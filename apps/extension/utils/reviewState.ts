@@ -103,6 +103,26 @@ export function parsePrFromUrl(url: string): PullRequest | null {
   return { workspace, repo, id, ref: `${workspace}/${repo}/${id}` };
 }
 
+export interface Repository {
+  workspace: string;
+  repo: string;
+}
+
+/** Workspace and repo of any repository page (`/ws/repo/…`: source, commits, branches, PRs, …). */
+export function parseRepoFromUrl(url: string): Repository | null {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return null;
+  }
+  if (parsed.hostname !== 'bitbucket.org') return null;
+
+  const [, workspace, repo] = parsed.pathname.split('/');
+  if (!workspace || !repo) return null;
+  return { workspace, repo };
+}
+
 const UUID_SEGMENT = /^(?:\{|%7B)[0-9a-f-]{36}(?:\}|%7D)$/i;
 
 /** Bitbucket accepts `{uuid}` in place of a workspace/repo slug (e.g. links from emails or integrations). */

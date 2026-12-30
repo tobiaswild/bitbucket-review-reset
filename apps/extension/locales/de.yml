@@ -62,7 +62,7 @@ errors:
   noScriptResult: Das Skript konnte in diesem Tab nicht ausgeführt werden.
 options:
   autoRedirect: Für UUID-Links automatisch die reguläre URL öffnen
-  autoRedirectHelp: Pull-Request-Links mit $1-Segmenten werden auf Workspace/Repo umgeleitet, wo dein Review-Fortschritt gespeichert ist.
+  autoRedirectHelp: Repository-Links mit $1-Segmenten (Pull Requests, Commits, Quellcode, …) werden auf Workspace/Repo umgeleitet, wo dein Review-Fortschritt gespeichert ist.
   reloadAfterReset: Seite nach dem Zurücksetzen neu laden
   reloadAfterResetHelp: Ausschalten, um z.B. einen noch nicht abgeschickten Kommentar erst fertigzustellen. Bitbucket zeigt den zurückgesetzten Stand nach dem nächsten Neuladen.
   showPageButton: Zurücksetzen-Button auf Pull-Request-Seiten anzeigen

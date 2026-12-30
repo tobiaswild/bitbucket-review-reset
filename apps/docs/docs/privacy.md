@@ -31,7 +31,7 @@ when the browser closes. Nothing leaves your browser.
 
 ### Repository names
 
-A pull request can be opened through a link that uses UUIDs instead of the workspace and
+A pull request, commit or other repository page can be opened through a link that uses UUIDs instead of the workspace and
 repository names. To turn such a link back into a readable one, the extension asks Bitbucket's
 own API (`/!api/2.0/repositories/…`) for the repository name, from inside the Bitbucket tab and
 with the session you are already signed in with. That request goes to `bitbucket.org` and
