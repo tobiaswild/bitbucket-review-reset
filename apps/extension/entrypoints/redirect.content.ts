@@ -1,3 +1,4 @@
+import { resolveRepoFullName } from '@/utils/repoNameCache';
 import {
   fetchRepoFullName,
   isUuidSegment,
@@ -16,7 +17,9 @@ export default defineContentScript({
       return;
     if (!(await autoRedirectUuid.getValue())) return;
 
-    const fullName = await fetchRepoFullName(repo.workspace, repo.repo);
+    const fullName = await resolveRepoFullName(repo.workspace, repo.repo, () =>
+      fetchRepoFullName(repo.workspace, repo.repo),
+    );
     if (fullName) location.replace(withSlugs(location.href, fullName));
   },
 });
