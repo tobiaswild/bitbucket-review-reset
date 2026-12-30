@@ -8,6 +8,7 @@ import {
   isUuidSegment,
   listReviewKeys,
   parsePrFromUrl,
+  parseRepoFromUrl,
   restoreReviewKeys,
   reviewKeyGroup,
   unmarkReviewedFiles,
@@ -55,6 +56,42 @@ describe('UUID urls', () => {
   it('swaps in the slugs and keeps path, query and hash', () => {
     expect(withSlugs(url, 'check24/mfso-mono')).toBe(
       'https://bitbucket.org/check24/mfso-mono/pull-requests/2638/diff?w=1#chg-a.ts',
+    );
+  });
+});
+
+describe('parseRepoFromUrl', () => {
+  it.each([
+    [
+      'https://bitbucket.org/check24/%7B77be549c-a043-4b4d-8b12-9b9ecf5a8d10%7D/commits/3e28b57e96c3f960cd8ba724af7ab9194320aa91',
+      'check24',
+      '%7B77be549c-a043-4b4d-8b12-9b9ecf5a8d10%7D',
+    ],
+    ['https://bitbucket.org/ws/repo/src/main/', 'ws', 'repo'],
+    ['https://bitbucket.org/ws/repo/pull-requests/7/diff', 'ws', 'repo'],
+    ['https://bitbucket.org/ws/repo', 'ws', 'repo'],
+  ])('parses %s', (url, workspace, repo) => {
+    expect(parseRepoFromUrl(url)).toEqual({ workspace, repo });
+  });
+
+  it.each([
+    'https://bitbucket.org/',
+    'https://bitbucket.org/ws',
+    'https://bitbucket.org/ws/',
+    'https://example.com/ws/repo/src/main/',
+    'not a url',
+  ])('rejects %s', (url) => {
+    expect(parseRepoFromUrl(url)).toBeNull();
+  });
+
+  it('swaps in the slugs on a commit link', () => {
+    expect(
+      withSlugs(
+        'https://bitbucket.org/check24/%7B77be549c-a043-4b4d-8b12-9b9ecf5a8d10%7D/commits/3e28b57e96c3f960cd8ba724af7ab9194320aa91',
+        'check24/mfso-mono',
+      ),
+    ).toBe(
+      'https://bitbucket.org/check24/mfso-mono/commits/3e28b57e96c3f960cd8ba724af7ab9194320aa91',
     );
   });
 });

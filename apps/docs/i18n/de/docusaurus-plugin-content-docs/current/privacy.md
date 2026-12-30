@@ -33,7 +33,7 @@ Browser.
 
 ### Repository-Namen
 
-Ein Pull Request kann über einen Link geöffnet werden, der UUIDs anstelle der Workspace- und
+Ein Pull Request, Commit oder eine andere Repository-Seite kann über einen Link geöffnet werden, der UUIDs anstelle der Workspace- und
 Repository-Namen verwendet. Um daraus wieder einen lesbaren Link zu machen, fragt die Erweiterung
 die API von Bitbucket selbst (`/!api/2.0/repositories/…`) nach dem Repository-Namen – aus dem
 Bitbucket-Tab heraus und mit der Sitzung, in der du bereits angemeldet bist. Diese Anfrage geht

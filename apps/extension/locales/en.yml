@@ -62,7 +62,7 @@ errors:
   noScriptResult: Could not run script in this tab.
 options:
   autoRedirect: Automatically open the regular URL for UUID links
-  autoRedirectHelp: Pull request links using $1 segments are redirected to workspace/repo, where your review progress is stored.
+  autoRedirectHelp: Repository links using $1 segments (pull requests, commits, source, …) are redirected to workspace/repo, where your review progress is stored.
   reloadAfterReset: Reload the page after resetting
   reloadAfterResetHelp: Turn this off to finish e.g. an unsent comment first. Bitbucket shows the cleared state after the next reload.
   showPageButton: Show a reset button on pull request pages
