@@ -221,6 +221,8 @@ export default defineContentScript({
 
     // Bitbucket navigates between pages without reloading, so re-check on every URL change.
     async function update() {
+      // After an extension reload this script lives on, but storage calls throw.
+      if (ctx.isInvalid) return;
       const pr = parsePrFromUrl(location.href);
       const newPosition = await pageButtonPosition.getValue();
       if (newPosition !== position) removeButton();
