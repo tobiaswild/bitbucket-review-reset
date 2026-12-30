@@ -11,7 +11,6 @@ import {
 import {
   fetchRepoFullName,
   isUuidSegment,
-  parsePrFromUrl,
   parseRepoFromUrl,
   type Repository,
   withSlugs,
@@ -42,8 +41,7 @@ export default defineContentScript({
       return;
     }
 
-    // The redirect rules only cover pull request links, so that is where a cached name is checked.
-    if (parsePrFromUrl(location.href)) await verifyCachedRedirect(repo);
+    await verifyCachedRedirect(repo);
   },
 });
 

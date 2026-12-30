@@ -7,7 +7,7 @@ import {
 } from '@/utils/repoNameCache';
 import { autoRedirectUuid } from '@/utils/settings';
 
-/** Browser-native redirect from a UUID PR link to its `workspace/repo` URL. */
+/** Browser-native redirect from a UUID repository link to its `workspace/repo` URL. */
 export interface RedirectRule {
   id: number;
   priority: 1;
@@ -35,7 +35,7 @@ function segmentPattern(segment: string): string {
   return segment.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-/** Only PR pages are redirected, mirroring `parsePrFromUrl`. */
+/** Any repository page is redirected (source, commits, branches, PRs, …), mirroring `parseRepoFromUrl`. */
 export function buildRedirectRules(entries: CachedRepoName[]): RedirectRule[] {
   return entries.map(({ key, fullName }, index) => {
     const [workspace = '', repo = ''] = key.split('/');
@@ -45,11 +45,11 @@ export function buildRedirectRules(entries: CachedRepoName[]): RedirectRule[] {
       action: {
         type: 'redirect',
         redirect: {
-          regexSubstitution: `https://bitbucket.org/${fullName}/\\1`,
+          regexSubstitution: `https://bitbucket.org/${fullName}\\1`,
         },
       },
       condition: {
-        regexFilter: `^https://bitbucket\\.org/${segmentPattern(workspace)}/${segmentPattern(repo)}/(pull-requests/[0-9]+(?:[/?].*)?)$`,
+        regexFilter: `^https://bitbucket\\.org/${segmentPattern(workspace)}/${segmentPattern(repo)}((?:[/?].*)?)$`,
         isUrlFilterCaseSensitive: false,
         resourceTypes: ['main_frame'],
       },

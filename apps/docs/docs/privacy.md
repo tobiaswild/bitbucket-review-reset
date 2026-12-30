@@ -44,8 +44,8 @@ device and are not synced. You can see how many are stored and delete them at an
 **Clear** on the extension's settings page.
 
 While automatic redirects are switched on, each remembered name is also handed to the browser
-as a redirect rule, so later UUID links open the regular address directly. When you open a pull
-request under a remembered name, the extension asks Bitbucket's API, in the same way as above,
+as a redirect rule, so later UUID links open the regular address directly. When you open a page of
+a repository under a remembered name, the extension asks Bitbucket's API, in the same way as above,
 whether it is still the same repository; if it was renamed or removed, the entry and its rule
 are deleted and the link is resolved again.
 

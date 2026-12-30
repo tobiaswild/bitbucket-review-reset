@@ -43,13 +43,27 @@ describe('buildRedirectRules', () => {
       `https://bitbucket.org/%7B${WS.slice(1, -1).toUpperCase()}%7D/%7b${REPO.slice(1, -1)}%7d/pull-requests/12/diff?w=1`,
       'https://bitbucket.org/acme/web/pull-requests/12/diff?w=1',
     ],
+    [
+      `https://bitbucket.org/${WS}/${REPO}/src/main/README.md`,
+      'https://bitbucket.org/acme/web/src/main/README.md',
+    ],
+    [
+      `https://bitbucket.org/${WS}/${REPO}/commits/abc123`,
+      'https://bitbucket.org/acme/web/commits/abc123',
+    ],
+    [`https://bitbucket.org/${WS}/${REPO}`, 'https://bitbucket.org/acme/web'],
+    [
+      `https://bitbucket.org/${WS}/${REPO}?at=main`,
+      'https://bitbucket.org/acme/web?at=main',
+    ],
   ])('redirects %s', (from, to) => {
     expect(apply(rule, from)).toBe(to);
   });
 
   it.each([
-    `https://bitbucket.org/${WS}/${REPO}/src/main`,
-    `https://bitbucket.org/${WS}/${REPO}/pull-requests/12x`,
+    `https://bitbucket.org/${WS}/${REPO.slice(0, -1)}0}/src/main`,
+    `https://bitbucket.org/${WS}/${REPO}x/src/main`,
+    `https://bitbucket.org/${WS}`,
     `https://bitbucket.org/${WS}/{00000000-0000-0000-0000-000000000000}/pull-requests/12`,
     `https://evil.example/https://bitbucket.org/${WS}/${REPO}/pull-requests/12`,
   ])('leaves %s alone', (url) => {
@@ -63,6 +77,9 @@ describe('buildRedirectRules', () => {
     if (!slugRule) throw new Error('expected a rule');
     expect(
       apply(slugRule, `https://bitbucket.org/${WS}/myxrepo/pull-requests/1`),
+    ).toBeNull();
+    expect(
+      apply(slugRule, `https://bitbucket.org/${WS}/my.repository/src`),
     ).toBeNull();
     expect(
       apply(slugRule, `https://bitbucket.org/${WS}/my.repo/pull-requests/1`),

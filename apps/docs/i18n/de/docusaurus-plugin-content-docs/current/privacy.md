@@ -48,7 +48,7 @@ mit **Leeren** löschen.
 
 Solange die automatische Weiterleitung aktiviert ist, wird jeder gemerkte Name außerdem als
 Weiterleitungsregel an den Browser übergeben, damit spätere UUID-Links direkt die reguläre
-Adresse öffnen. Öffnest du einen Pull Request unter einem gemerkten Namen, fragt die Erweiterung
+Adresse öffnen. Öffnest du eine Seite eines Repositorys unter einem gemerkten Namen, fragt die Erweiterung
 die API von Bitbucket auf dieselbe Weise wie oben, ob es noch dasselbe Repository ist. Wurde es
 umbenannt oder entfernt, werden der Eintrag und seine Regel gelöscht und der Link neu aufgelöst.
 
