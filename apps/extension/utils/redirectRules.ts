@@ -74,6 +74,13 @@ async function supportedOnly(rules: RedirectRule[]): Promise<RedirectRule[]> {
   return rules.filter((_, index) => supported[index]);
 }
 
+async function desiredRules(): Promise<RedirectRule[]> {
+  const enabled = await autoRedirectUuid.getValue();
+  return supportedOnly(
+    buildRedirectRules(enabled ? await listCachedRepoNames() : []),
+  );
+}
+
 let pending: Promise<void> = Promise.resolve();
 
 /**
@@ -84,11 +91,10 @@ export function syncRedirectRules(): Promise<void> {
   pending = pending
     .catch(() => {})
     .then(async () => {
-      const enabled = await autoRedirectUuid.getValue();
-      const rules = await supportedOnly(
-        buildRedirectRules(enabled ? await listCachedRepoNames() : []),
-      );
-      const existing = await browser.declarativeNetRequest.getDynamicRules();
+      const [rules, existing] = await Promise.all([
+        desiredRules(),
+        browser.declarativeNetRequest.getDynamicRules(),
+      ]);
       await browser.declarativeNetRequest.updateDynamicRules({
         removeRuleIds: existing.map((rule) => rule.id),
         // The generated typings model action/resource types as TS enums, which string literals can't satisfy.

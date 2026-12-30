@@ -59,6 +59,8 @@ async function verifyCachedRedirect(repo: Repository) {
   let backTo: string | null = null;
   for (const { key } of stale) {
     const message: InvalidateMessage = { type: 'invalidate-repo-name', key };
+    // One at a time: each invalidation rewrites the cache and the loop guard in storage.
+    // react-doctor-disable-next-line react-doctor/async-await-in-loop
     const response: unknown = await browser.runtime.sendMessage(message);
     const redirectBack =
       typeof response === 'object' &&
