@@ -29,3 +29,11 @@ overrides:
 # and the override once their releases work with domutils 4.
 patchedDependencies:
   domutils@4.1.2: patches/domutils@4.1.2.patch
+audit:
+  ignore:
+    # html-minifier-terser has no patched release. It is only used by the docs
+    # site (@docusaurus/core > html-webpack-plugin) to minify its own HTML at
+    # build time, never on untrusted input and never in the extension. Remove
+    # these once a fixed version is available.
+    - GHSA-8hjf-fpv2-qp3w
+    - GHSA-fqqw-8w82-9whr
